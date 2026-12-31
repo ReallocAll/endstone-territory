@@ -1,4 +1,5 @@
 {
+    "请站在所选领地范围内再确认创建，当前位置将作为领地传送点": "Stand inside the selected territory before confirming creation. Your current position will be used as the territory teleport point.",
     "Territory数据目录未找到,已自动创建": "Territory data directory not found, automatically created",
     "配置文件已创建": "Configuration file created",
     "配置项 '{}' 已根据默认配置进行更新": "Configuration item '{}' has been updated according to the default configuration",

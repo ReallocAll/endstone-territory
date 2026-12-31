@@ -354,7 +354,7 @@ std::pair<bool, std::string> Territory_Action::create_territory(const std::strin
     
     // 检查传送点是否在领地内
     if (!isPointInCube(tppos, pos1, pos2)) {
-        return {false, "传送点不在领地范围内"};
+        return {false, "请站在所选领地范围内再确认创建，当前位置将作为领地传送点"};
     }
     
     // 使用当前时间作为领地名
@@ -402,7 +402,7 @@ std::pair<bool, std::string> Territory_Action::create_sub_territory(const std::s
     
     // 检查传送点是否在领地内
     if (!isPointInCube(tppos, pos1, pos2)) {
-        return {false, "传送点不在领地范围内"};
+        return {false, "请站在所选领地范围内再确认创建，当前位置将作为领地传送点"};
     }
 
     // 父领地检查

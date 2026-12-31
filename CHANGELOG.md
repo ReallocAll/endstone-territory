@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.5] - 2026-12-31
+
+- Clarify that ordinary and quick territory creation require the player to stand inside the selected region, because their current position becomes the teleport point. Keep the existing three-dimensional validation and remote-creation restriction unchanged.
+
 ## [0.4.4] - 2026-10-23
 
 - Restore the pre-0.4.3 piston-body edge policy; remove the 13-block three-dimensional exclusion halo that disabled machines in low or narrow claims.

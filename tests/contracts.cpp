@@ -33,6 +33,15 @@ int main() {
     add(db,"parent");
     add(db,"child","parent",20,30);
     (void)action.get_all_tty();
+    // Creation at a remote position must fail with an actionable hint and no persistence.
+    const auto before_remote_creation = rows(db);
+    const std::string creation_hint = "请站在所选领地范围内再确认创建，当前位置将作为领地传送点";
+    const auto remote = action.create_territory("Alice", {-78,86,-53}, {-25,107,-36}, {-24,90,-37}, "Overworld");
+    CHECK(!remote.first && remote.second == creation_hint);
+    const auto remote_sub = action.create_sub_territory("Alice", {40,5,40}, {50,10,50}, {45,11,45}, "Overworld");
+    CHECK(!remote_sub.first && remote_sub.second == creation_hint);
+    CHECK(rows(db) == before_remote_creation);
+
     CHECK(!action.listTrueFatherTTY("Ann", {{40,5,40},{50,10,50}}, "Overworld").first);
     CHECK(action.listTrueFatherTTY("Joanne", {{40,5,40},{50,10,50}}, "Overworld").first);
     CHECK(!Territory_Action::read_territory_by_name("parent")->cached_all_members.contains("Bo"));
